@@ -48,10 +48,12 @@ export async function POST(req: NextRequest) {
       { upsert: true }
     );
 
-    // Send email (fire & forget — don't block response)
-    sendThankYouEmail(email.trim().toLowerCase()).catch((err) =>
-      console.error("Email send failed:", err)
-    );
+    // Send email
+    try {
+      await sendThankYouEmail(email.trim().toLowerCase());
+    } catch (err) {
+      console.error("Email send failed (non-blocking):", err);
+    }
 
     return NextResponse.json({
       success: true,
