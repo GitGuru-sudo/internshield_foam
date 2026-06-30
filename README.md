@@ -1,36 +1,54 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# InternShield Report Form 🛡️
+
+A multi-step interactive form to collect internship scam data. Built to build a dataset that helps prevent students from falling for fake internship scams.
+
+## Tech Stack
+
+- **Frontend:** Next.js 14 + Tailwind CSS + Framer Motion
+- **Backend:** Next.js API Routes (BFF pattern)
+- **Database:** MongoDB Atlas (Mongoose ODM)
+- **Email:** Gmail SMTP (Nodemailer)
+
+## Features
+
+- Typeform-style one-question-at-a-time flow with smooth slide transitions
+- Animated progress bar showing completion %
+- 7-step form capturing: email, message, platform, group links, payment requests, company name, promises
+- Real-time validation on email and message fields
+- Conditional inputs for "Other" platform and custom promises
+- Confetti animation on successful submission
+- Mobile responsive dark theme (black + red accent)
+
+## How It Works
+
+1. User sees recent scam message examples
+2. Clicks "Help" → popup explains it takes 2 minutes
+3. Fills out the 7-step form
+4. Data is saved to MongoDB with status: `pending`
+5. Thank-you email sent via Gmail SMTP
+6. Confetti + thank-you screen shown
 
 ## Getting Started
 
-First, run the development server:
-
 ```bash
+npm install
+cp .env.example .env.local
+# Fill in your env vars
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### Required Environment Variables
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| Variable | Description |
+|----------|-------------|
+| `MONGODB_URI` | MongoDB Atlas connection string |
+| `GMAIL_USER` | Gmail address for sending emails |
+| `GMAIL_APP_PASSWORD` | Gmail app password (16 chars, no spaces) |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## API
 
-## Learn More
+**POST /api/submit** — Save a scam report
 
-To learn more about Next.js, take a look at the following resources:
+Body: `{ email, message, platform, has_whatsapp_link, has_payment_ask, company_name, promises }`
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Returns: `{ success: true, submissionId }`
